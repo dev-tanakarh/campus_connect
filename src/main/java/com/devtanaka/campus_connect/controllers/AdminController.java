@@ -10,7 +10,7 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("api/v1/admin")
+@RequestMapping("api/v1/admin/")
 public class AdminController {
     private final UserService userService;
 
@@ -27,6 +27,11 @@ public class AdminController {
     @GetMapping("/users/{id}")
     public UserDetailsDto getUserById(@PathVariable Long id) {
         return userService.getUserById(id);
+    }
+
+    @PutMapping("/users/{id}")
+    public UserDetailsDto updateUser(@PathVariable Long id, @RequestBody UserDto userDto) {
+        return userService.updatUser(userDto, id);
     }
 }
 
